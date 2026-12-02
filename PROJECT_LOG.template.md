@@ -1,13 +1,12 @@
 # Project Log — <tên project>
 
-> Đọc file này đầu mỗi session để nắm trạng thái hiện tại của project, trước khi hỏi lại Hòa. Cập nhật file này sau mỗi session có thay đổi đáng kể.
+> Đọc file này đầu mỗi session để nắm trạng thái hiện tại của project, trước khi hỏi lại. Cập nhật file này sau mỗi session có thay đổi đáng kể.
 
 ## Trạng thái hiện tại (Setup / Quyết định đã chốt)
-- Stack / công nghệ: <ví dụ Kotlin, Jetpack Compose, ...>
+- Stack / công nghệ: 
 - Cấu trúc project chính: <thư mục/module quan trọng>
-- Các quyết định đã chốt (không tự ý đổi lại nếu chưa hỏi Hòa):
-  - <vd: dùng Room DB thay vì Firebase>
-  - <vd: theme màu tối làm mặc định>
+- Các quyết định đã chốt (không tự ý đổi lại nếu chưa hỏi):
+
 
 ## Việc đang làm dở (In progress)
 - <task hiện tại, đang ở bước nào>

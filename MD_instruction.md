@@ -125,13 +125,13 @@ Chỉ áp dụng khi user gửi ảnh và nói "vẽ bằng svg" (không cần n
    - Hình gốc có màu đặc trưng (đỏ, xanh, nâu...) thì giữ màu đó, chỉ đổi nền sang xám đậm. Màu đặt cố định bằng hex, không dùng biến theme của giao diện.
 
 4. CÁCH XUẤT:
-   - KHÔNG vẽ trực tiếp trong khung chat (khung chat có viền đen bao ngoài, không bỏ được). Luôn tạo file `.svg` (và `.png`) rồi gửi cho user bằng công cụ gửi file.
+   - KHÔNG vẽ trực tiếp trong khung chat (khung chat có viền đen bao ngoài, không bỏ được). Luôn tạo file `.svg` làm bản nguồn trong workspace (KHÔNG gửi file `.svg` cho user), xuất `.png` rồi chỉ gửi file `.png` cho user bằng công cụ gửi file.
    - Viết `.svg` với `viewBox` rộng 680 và `width`/`height` gấp đôi để PNG đủ nét (vd `viewBox="0 0 680 330"`, `width="1360" height="660"`). Tạo `.png` bằng `rsvg-convert`.
    - Tên file theo quy tắc đặt tên ảnh của loại tài liệu đang làm (Lecture: `[số_trang_slide]_[tên_ngắn_gọn]`, Tut: `[thứ_tự]_[tên_ngắn_gọn]`). Nếu chưa biết tên hoặc tuần, hỏi user. Không tự ghi file vào `images/Week{N}/` khi user chưa yêu cầu.
 
 5. KIỂM TRA TRƯỚC KHI GỬI: mở file PNG vừa tạo và xem lại. Phải chắc nhãn không bị mũi tên, nét vẽ hay nhãn khác che hoặc chồng lên, không có phần nào tràn ra ngoài lề, và nền xám phủ kín không lộ góc. Nếu có lỗi thì sửa rồi kiểm tra lại, sau đó mới gửi.
 
-6. SỬA SAU KHI GỬI: khi user nhờ chỉnh (dời nhãn, đổi vị trí...), chỉ sửa đúng chỗ đó trong file SVG hiện có, tạo lại PNG, kiểm tra rồi gửi lại cả hai file. Không vẽ lại từ đầu.
+6. SỬA SAU KHI GỬI: khi user nhờ chỉnh (dời nhãn, đổi vị trí...), chỉ sửa đúng chỗ đó trong file SVG hiện có, tạo lại PNG, kiểm tra rồi chỉ gửi lại file PNG. Không vẽ lại từ đầu.
 
 ## CẤU TRÚC THƯ MỤC
 
