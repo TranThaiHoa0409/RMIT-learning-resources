@@ -97,10 +97,10 @@ A relational database stores data in relations (tables) made of rows and columns
 ![anatomy of a relation (STUDENT table)](images/Week1/22_anatomy_of_relation.png)
 
 ```text
-Schema: the structure (design time)
+Schema: the structure (design time):
 STUDENT(StudentID, Name, DateOfBirth, ProgramCode)
-Instance: the actual rows at one moment
-changes with every INSERT, UPDATE, DELETE
+
+Instance: the actual rows at one moment: changes with every INSERT, UPDATE, DELETE
 ```
 
 ## Keys: how rows are identified and linked
