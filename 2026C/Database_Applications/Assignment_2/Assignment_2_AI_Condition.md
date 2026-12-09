@@ -1,0 +1,48 @@
+# AI Condition for this Assessment: Condition 3 - Bounded Process AI
+
+This assessment uses Condition 3: Bounded Process AI from the RMIT GenAI Assessment Framework.
+
+![RMIT GenAI Assessment Framework, Condition 3 highlighted](images/ai_framework.png)
+
+Use of generative AI is optional. AI may be used only for the approved process-support purposes explained below. It must not produce your database design, website design (visual assets excepted, see approved purpose 7), SQL scripts, MongoDB scripts, Neo4j (Cypher) scripts, backup and restore code, deployment configuration, web application code, sample data (including the real restaurant and dish data you collect), performance evidence, report, presentation, or any other final assessable work.
+
+Every team must submit a completed Condition 3 Bounded Process AI Declaration, including teams that did not use AI.
+
+Your team may use AI ONLY for the approved process-based purposes listed below:
+
+1. Brainstorming ideas for your web application's features, user flows, and test scenarios (for example, situations to test when two customers try to order the last portion of a dish at the same time), including ideas for your two Neo4j features if you choose Option A. The final choice, design, and all implementation remain yours.
+2. Learning MySQL, MongoDB, Neo4j, web development, and deployment. You may use AI to explain concepts, documentation, syntax, programming patterns, error messages, or example code in simpler terms. This includes topics such as normalization, indexes and partitioning, EXPLAIN and query plans, isolation levels and locking, functions, stored procedures and triggers, character sets and collations for Vietnamese text, backup and restore tools, MongoDB aggregation stages (e.g., $match, $group, $lookup), Cypher and graph data modeling, responsive layouts, connecting a web application to MySQL, MongoDB, and Neo4j, and deploying a web application. You may study AI-generated examples or code snippets for learning purposes, but you must not copy and paste or otherwise incorporate AI-generated SQL, MongoDB, Cypher, configuration, or application code into your assessment project. All submitted code must be written and understood by you.
+3. Debugging hints: asking AI to interpret a MySQL, MongoDB, Neo4j, web server, or deployment error message (for example, a foreign key constraint failure, a deadlock error, or a failed build on a hosting platform), explain possible causes, suggest diagnostic steps, or indicate where and why a bug may occur. AI may be used to help you understand the problem, but corrected or rewritten AI-generated code must not be copied into your project.
+4. Comparing alternative implementation approaches described in plain language, such as pessimistic versus optimistic locking for ordering the last portion of a dish, updating a restaurant's rating in a trigger versus a stored procedure, range versus hash partitioning, embedding versus referencing documents in MongoDB, database dump tools versus your own export code for backups, modeling data as nodes or as relationships in Neo4j (Option A), or different hosting platforms (Option B). You must choose the approach and write the implementation yourself.
+5. Receiving feedback on the clarity and structure of report text you wrote yourself. AI must not write or rewrite report content.
+6. Checking the syntax and validity of your sample data files (for example, the JSON documents for your browsing_sessions collection). The sample data itself, and any script that generates it, must be written by you.
+7. Creating non-code visual assets such as a logo, icons, or illustrations for your website, including through AI image-generation tools. AI-generated images must not be presented as photos of real restaurants or their dishes. You remain responsible for selecting, editing, licensing, and appropriately using the final asset. Every AI-generated asset must be acknowledged in the References section of your project report and named in your declaration.
+
+You must not use AI beyond these approved purposes. In particular, for this assessment you must NOT:
+
+- Install, enable, or connect AI coding assistants to your project. AI coding assistants and inline-completion tools, including Codex, Claude Code, GitHub Copilot, Cursor, and similar tools, must not be installed, enabled, or connected to your assessment project or its repository at any point during the assignment. This includes AI agents in online IDEs, database services, or hosting platforms that write, configure, build, or deploy code. If you wish to use these tools to learn SQL, MongoDB, Neo4j, or web development, do so in a separate scratch project stored outside your assignment folder, which is never committed to your team repository. Enabling an AI coding assistant on the assessment project is a breach of this condition even if you believe none of its output was kept. Turn off the AI features built into your tools while working on this assignment, for example:
+  - VS Code: open Settings, search for "disable ai", and tick "Chat: Disable AI Features".
+  - MongoDB Compass: open Settings → Artificial Intelligence and untick "Enable AI Features". This turns off natural language querying and the AI assistant.
+  - MongoDB Atlas (if you use it): turn off "Enable Data Explorer Generative AI Features" in your project settings.
+  - Neo4j (if you choose Option A): turn off any generative AI or query-generation features in Neo4j Aura or the other Neo4j tools you use.
+  - Hosting platforms (if you choose Option B): do not use the platform's AI agents or assistants to build, configure, or deploy your application.
+  - Any other editor or database tool (for example, the AI Assistant in JetBrains IDEs such as DataGrip): disable or uninstall its AI features.
+- Use AI to produce your database design, including your ER diagram, relational schema, MongoDB data model, Neo4j graph data model, or normalization.
+- Use AI to design your website, including AI website builders and UI generators that turn a prompt, sketch, or screenshot into page layouts or front-end code. Your layouts, styling, and user experience design must not be generated by AI.
+- Use AI to generate code, including table definitions, functions, stored procedures, triggers, transactions, queries, indexes, partitions, MongoDB scripts, aggregation pipelines, Cypher queries, backup and restore scripts, deployment configuration (for example, Dockerfiles or CI workflows), or web application code.
+- Use AI to generate sample data. This includes using AI to compile or look up restaurants, addresses, menus, or prices: collect your real restaurant and dish data yourselves from the original sources. All other sample data must be written by you or produced by a script you wrote yourself.
+- Use AI to generate, estimate, or alter performance evidence. Query plans, execution times, and other evidence in your report must come from queries you actually ran on your own database.
+- Use AI to write any part of your report, including your design rationale, optimization analysis, explanations of your functions, stored procedures, triggers, transactions, aggregation pipelines, backup and restore approach, and advanced requirement.
+- Use AI to generate your presentation slides, presentation script, or any spoken narration for the video. Synthetic, cloned, or AI-generated voices and AI presenter avatars are not permitted: every member must appear and speak as themselves. Auto-generated captions/subtitles are permitted and must be declared.
+
+You remain responsible for all ideas, decisions, reasoning, content, and evidence submitted for marking. AI output must not replace your own thinking, judgement, or authorship.
+
+## The Condition 3 Declaration
+
+You must submit the Condition 3 Bounded Process AI Declaration (item 5 of your submission zip file) with your assessment, even if you did not use AI. If you did not use AI, complete the section confirming that no AI was used. If you used AI for approved process support, your declaration must identify the tool used, explain what it was used for, describe the AI output you received, explain what you accepted, rejected or revised, and describe how the AI interaction influenced your final submission.
+
+Your assessment submission is not complete unless it includes your completed Condition 3 Bounded Process AI Declaration.
+
+If you submit your assessment work without the required declaration, the whole assessment will be treated as incomplete. The submission date will be the date on which both the assessment work and the completed declaration are submitted. Late penalties will apply from the original due date, unless you have an approved extension or special consideration. Because work submitted more than 4 days late receives a 100% penalty, a declaration submitted more than 4 days after the due date means the assessment receives zero, even if the rest of the work was uploaded on time.
+
+Please complete the declaration carefully, accurately, and in full. It is part of the evidence used to confirm that your submission meets the AI condition for this assessment. If your declaration is incomplete, unclear, inconsistent with your submitted work, or raises concerns about the nature or extent of AI use, you may be asked to attend a follow-up conversation or oral authentication session, where you will be expected to explain and modify your own SQL, MongoDB, Neo4j (if used), and web application code live. Where there is evidence that AI has been used beyond the permitted scope, or that AI use has not been declared accurately, the matter may be referred for academic integrity review.
