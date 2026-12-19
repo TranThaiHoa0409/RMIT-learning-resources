@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizBoard - page template</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- Copy this file for each new page. Change: <title>, the topbar title,
+     which nav link has aria-current="page", and everything inside <main>.
+     data-role on <body> decides which menu items show:
+     business-user (default) or data-manager (adds "Data files"). -->
+<body data-role="data-manager">
+
+  <!-- Icons used by the menu (one place, reused with <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="11" width="8" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="8" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-kpi" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-files" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-reports" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6 M16 4.5a3.5 3.5 0 010 7 M18 14.5c2.2.6 3.5 2.5 3.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Sidebar on desktop, drawer on phone -->
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <div class="brand">
+      <div>
+        <span class="brand__name">BizBoard</span>
+        <span class="brand__role">Data Manager</span>
+      </div>
+      <button class="icon-btn close-btn" id="close-btn" type="button" aria-label="Close menu">
+        <svg><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav class="nav">
+      <a href="#" aria-current="page"><svg><use href="#i-dashboard"/></svg>Dashboard</a>
+      <a href="#"><svg><use href="#i-kpi"/></svg>KPIs</a>
+      <a href="#" class="role-data-manager"><svg><use href="#i-files"/></svg>Data files</a>
+      <a href="#"><svg><use href="#i-reports"/></svg>Reports and alerts</a>
+      <a href="#"><svg><use href="#i-team"/></svg>Team</a>
+      <a href="#"><svg><use href="#i-settings"/></svg>Settings</a>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+      <svg><use href="#i-menu"/></svg>
+    </button>
+    <div class="topbar__title">Dashboard</div>
+    <span class="avatar" title="Signed-in user">DM</span>
+  </header>
+
+  <main class="content">
+    <div class="page-head">
+      <h1>Page title</h1>
+      <p class="muted">One line that says what this page is for.</p>
+    </div>
+
+    <!-- Sample content: delete what you do not need -->
+    <div class="tabs" role="tablist" aria-label="View">
+      <button class="tab" role="tab" aria-selected="true" type="button">Trend</button>
+      <button class="tab" role="tab" aria-selected="false" type="button">Compare periods</button>
+    </div>
+
+    <div class="field-row field-row--2">
+      <div class="field">
+        <label for="kpi">KPI</label>
+        <select id="kpi"><option>Total Revenue</option><option>Orders</option></select>
+      </div>
+      <div class="field">
+        <label for="period">Period</label>
+        <select id="period"><option>Last 7 days</option><option>Last 30 days</option></select>
+      </div>
+    </div>
+
+    <div class="grid grid--3">
+      <section class="card kpi">
+        <div class="card__title">Total Revenue</div>
+        <div class="kpi__value">$40,000</div>
+        <div class="kpi__delta up">+8.2% vs previous 7 days</div>
+      </section>
+      <section class="card kpi">
+        <div class="card__title">Orders</div>
+        <div class="kpi__value">1,284</div>
+        <div class="kpi__delta down">-2.1% vs previous 7 days</div>
+      </section>
+      <section class="card kpi">
+        <div class="card__title">Average order value</div>
+        <div class="kpi__value">$31.15</div>
+        <div class="kpi__delta up">+1.4% vs previous 7 days</div>
+      </section>
+    </div>
+
+    <!-- Line chart: inline SVG, sample numbers only -->
+    <section class="card" style="margin-top: var(--gap)">
+      <h2>Total Revenue (USD), daily</h2>
+      <svg class="chart" viewBox="0 0 600 260" role="img" aria-label="Line chart of daily total revenue from 9 to 15 December">
+        <g>
+          <line class="grid-line" x1="50" y1="20"  x2="590" y2="20"/>
+          <line class="grid-line" x1="50" y1="70"  x2="590" y2="70"/>
+          <line class="grid-line" x1="50" y1="120" x2="590" y2="120"/>
+          <line class="grid-line" x1="50" y1="170" x2="590" y2="170"/>
+          <line class="grid-line" x1="50" y1="220" x2="590" y2="220"/>
+          <text class="axis-label" x="44" y="24"  text-anchor="end">$50k</text>
+          <text class="axis-label" x="44" y="74"  text-anchor="end">$37k</text>
+          <text class="axis-label" x="44" y="124" text-anchor="end">$25k</text>
+          <text class="axis-label" x="44" y="174" text-anchor="end">$12k</text>
+          <text class="axis-label" x="44" y="224" text-anchor="end">$0</text>
+        </g>
+        <polyline class="line" points="70,96 150,86 230,92 310,76 390,84 470,64 550,70"/>
+        <g>
+          <circle class="dot" cx="70"  cy="96" r="5"/>
+          <circle class="dot" cx="150" cy="86" r="5"/>
+          <circle class="dot" cx="230" cy="92" r="5"/>
+          <circle class="dot" cx="310" cy="76" r="5"/>
+          <circle class="dot" cx="390" cy="84" r="5"/>
+          <circle class="dot" cx="470" cy="64" r="5"/>
+          <circle class="dot" cx="550" cy="70" r="5"/>
+        </g>
+        <g>
+          <text class="axis-label" x="70"  y="244" text-anchor="middle">Dec 9</text>
+          <text class="axis-label" x="230" y="244" text-anchor="middle">Dec 11</text>
+          <text class="axis-label" x="390" y="244" text-anchor="middle">Dec 13</text>
+          <text class="axis-label" x="550" y="244" text-anchor="middle">Dec 15</text>
+        </g>
+      </svg>
+      <p class="muted">Select a chart point to view source records.</p>
+    </section>
+
+    <!-- Bar chart: two periods side by side -->
+    <section class="card">
+      <h2>Period A vs Period B</h2>
+      <svg class="chart" viewBox="0 0 600 220" role="img" aria-label="Bar chart comparing three KPIs in period A and period B">
+        <line class="grid-line" x1="50" y1="20"  x2="590" y2="20"/>
+        <line class="grid-line" x1="50" y1="80"  x2="590" y2="80"/>
+        <line class="grid-line" x1="50" y1="140" x2="590" y2="140"/>
+        <line class="grid-line" x1="50" y1="190" x2="590" y2="190"/>
+        <rect class="bar"   x="90"  y="60"  width="50" height="130" rx="4"/>
+        <rect class="bar-b" x="150" y="90"  width="50" height="100" rx="4"/>
+        <rect class="bar"   x="270" y="100" width="50" height="90"  rx="4"/>
+        <rect class="bar-b" x="330" y="70"  width="50" height="120" rx="4"/>
+        <rect class="bar"   x="450" y="120" width="50" height="70"  rx="4"/>
+        <rect class="bar-b" x="510" y="110" width="50" height="80"  rx="4"/>
+        <text class="axis-label" x="145" y="210" text-anchor="middle">Revenue</text>
+        <text class="axis-label" x="325" y="210" text-anchor="middle">Orders</text>
+        <text class="axis-label" x="505" y="210" text-anchor="middle">Avg order</text>
+      </svg>
+    </section>
+
+    <!-- Table: stacked cards on phone, normal table on desktop -->
+    <section class="card">
+      <h2>Source records</h2>
+      <table class="table">
+        <thead><tr><th>Order</th><th>Amount</th><th>Region</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Order">#1021</td><td data-label="Amount">$1,200</td><td data-label="Region">North</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td></tr>
+          <tr><td data-label="Order">#1022</td><td data-label="Amount">$950</td><td data-label="Region">North</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td></tr>
+          <tr><td data-label="Order">#1023</td><td data-label="Amount">$1,800</td><td data-label="Region">North</td><td data-label="Status"><span class="badge badge--warn">Pending</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: var(--gap)">
+      <button class="btn" type="button">Primary</button>
+      <button class="btn btn--ghost" type="button">Secondary</button>
+      <button class="btn btn--danger" type="button">Delete</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
