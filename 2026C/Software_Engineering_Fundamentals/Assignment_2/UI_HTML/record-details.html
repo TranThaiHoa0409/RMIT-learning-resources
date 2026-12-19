@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizBoard - Source records</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Page-only styles. Shared styles stay in styles.css. */
+    [hidden] { display: none !important; }
+    .back { text-decoration: none; }
+    a.tab { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .toolbar { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: var(--gap); }
+    @media (min-width: 640px) { .toolbar--3 { grid-template-columns: repeat(3, 1fr); } .toolbar--4 { grid-template-columns: repeat(4, 1fr); } }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: var(--gap); }
+    .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--panel-raised); font-size: .8125rem; }
+    .chip strong { margin-left: 4px; }
+    .banner { display: none; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px; margin-bottom: var(--gap); border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel); }
+    .banner.is-open { display: flex; }
+    .banner--error { border-color: var(--danger); background: rgba(248,113,113,.12); }
+    .banner p { flex: 1 1 220px; }
+    .banner .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .point:focus-visible circle.hit { stroke: var(--accent); stroke-width: 3; }
+    .hit { fill: transparent; cursor: pointer; }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .8125rem; color: var(--text-muted); margin-bottom: 8px; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .na { color: var(--text-muted); font-style: italic; }
+    .field-error { color: var(--danger); font-size: .8125rem; min-height: 1.2em; }
+    .back { display: inline-flex; align-items: center; min-height: var(--touch); margin-bottom: 8px; }
+    
+  </style>
+</head>
+<body data-role="business-user">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="11" width="8" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="8" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-kpi" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-files" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-reports" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6 M16 4.5a3.5 3.5 0 010 7 M18 14.5c2.2.6 3.5 2.5 3.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <div class="brand">
+      <div>
+        <span class="brand__name">BizBoard</span>
+        <span class="brand__role">Business User</span>
+      </div>
+      <button class="icon-btn close-btn" id="close-btn" type="button" aria-label="Close menu">
+        <svg><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav class="nav">
+      <a href="dashboard.html"><svg><use href="#i-dashboard"/></svg>Dashboard</a>
+      <a href="kpi-trend.html" aria-current="page"><svg><use href="#i-kpi"/></svg>KPIs</a>
+      <a href="#" class="role-data-manager"><svg><use href="#i-files"/></svg>Data files</a>
+      <a href="#"><svg><use href="#i-reports"/></svg>Reports and alerts</a>
+      <a href="#"><svg><use href="#i-team"/></svg>Team</a>
+      <a href="#"><svg><use href="#i-settings"/></svg>Settings</a>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+      <svg><use href="#i-menu"/></svg>
+    </button>
+    <div class="topbar__title">Source records</div>
+    <span class="avatar" title="Signed-in user">BU</span>
+  </header>
+
+  <main class="content">
+    <a class="back btn btn--ghost" href="kpi-trend.html" id="back">&larr; Back to chart</a>
+    <div class="page-head">
+      <h1>Source records</h1>
+      <p class="muted">The approved records behind the point you selected.</p>
+    </div>
+
+    <div class="chips">
+      <span class="chip">KPI <strong>Total Revenue</strong></span>
+      <span class="chip">Interval <strong>Dec 17, 2026 (daily)</strong></span>
+      <span class="chip">Filter <strong>None</strong></span>
+    </div>
+
+    <!-- UC-010 AF1: no source records. Open with ?state=nodata -->
+    <div class="banner" id="nodata" role="status">
+      <p>No source records for Total Revenue on Dec 17, 2026. Filter: None.</p>
+      <div class="actions"><a class="btn btn--ghost" href="kpi-trend.html">Back to chart</a></div>
+    </div>
+    <!-- UC-010 AF3: retrieval fails. Open with ?state=error -->
+    <div class="banner banner--error" id="error" role="alert">
+      <p>We could not load the records for this point. The chart selection is kept.</p>
+      <div class="actions"><button class="btn" id="retry" type="button">Retry</button><a class="btn btn--ghost" href="kpi-trend.html">Back to chart</a></div>
+    </div>
+
+    <section class="card" id="records">
+      <h2>6 records</h2>
+      <table class="table">
+        <thead><tr><th>Order</th><th>Date</th><th>Amount</th><th>Region</th><th>Status</th></tr></thead>
+        <tbody><tr><td data-label="Order">#1021</td><td data-label="Date">Dec 17, 09:12</td><td data-label="Amount">$1,200</td><td data-label="Region">North</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td></tr><tr><td data-label="Order">#1022</td><td data-label="Date">Dec 17, 10:41</td><td data-label="Amount">$950</td><td data-label="Region">North</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td></tr><tr><td data-label="Order">#1023</td><td data-label="Date">Dec 17, 11:05</td><td data-label="Amount">$1,800</td><td data-label="Region">South</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td></tr><tr><td data-label="Order">#1024</td><td data-label="Date">Dec 17, 13:27</td><td data-label="Amount">$620</td><td data-label="Region">East</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td></tr><tr><td data-label="Order">#1025</td><td data-label="Date">Dec 17, 15:48</td><td data-label="Amount">$2,150</td><td data-label="Region">West</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td></tr><tr><td data-label="Order">#1026</td><td data-label="Date">Dec 17, 17:03</td><td data-label="Amount">$480</td><td data-label="Region">North</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td></tr></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var state = (location.search.match(/[?&]state=([a-z]+)/) || [])[1] || '';
+    if (state === 'nodata') { $('nodata').classList.add('is-open'); $('records').hidden = true; }
+    if (state === 'error') { $('error').classList.add('is-open'); $('records').hidden = true; }
+    $('retry').addEventListener('click', function () { $('error').classList.remove('is-open'); $('records').hidden = false; });
+  })();
+  </script>
+</body>
+</html>
