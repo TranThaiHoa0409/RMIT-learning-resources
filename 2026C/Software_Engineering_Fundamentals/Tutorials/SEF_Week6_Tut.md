@@ -23,7 +23,11 @@ a. Identify actors
 
 b. Main behaviors
 
+![Use case diagram: order processing and invoicing](images/Week6/01_use_case_order_processing.png)
+
 c. Identify scenarios for use cases
+
+![Activity diagram with swimlanes: order processing and invoicing](images/Week6/02_activity_order_processing.png)
 
 d. Questions you can ask
 
@@ -34,6 +38,8 @@ d. Questions you can ask
    iii. What are the other systems that this system will interact with?
 
 e. Create the Class diagram of the system. Ensure you include an adequate level of detail (attributes, method, multiplicity).
+
+![Class diagram: order processing and invoicing](images/Week6/03_class_order_processing.png)
 
 ## Case Study 2
 
@@ -49,4 +55,9 @@ Here are the requirements:
 
 - Identify Use Cases
 - Identify scenarios for use cases.
+
+![Activity diagram with swimlanes: conference registration](images/Week6/04_activity_conference_registration.png)
+
 - Create a class diagram for the registration system as described above. Ensure you include an adequate level of detail (attributes, method, multiplicity).
+
+![Class diagram: conference registration](images/Week6/05_class_conference_registration.png)
