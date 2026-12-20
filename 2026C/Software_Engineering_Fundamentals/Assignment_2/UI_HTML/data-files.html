@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BizBoard - Data files</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    [hidden] { display: none !important; }
+    .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--panel-raised); font-size: .8125rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--gap); }
+    .banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: var(--gap); border-radius: var(--radius); border: 1px solid var(--border); background: var(--accent-soft); }
+    .banner--warn { background: #fff4e0; border-color: #e8c98a; }
+    .banner--error { background: rgba(179,38,30,.07); border-color: var(--danger); }
+    .banner p { flex: 1 1 200px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .table td .actions { justify-content: flex-end; }
+    .btn[disabled] { opacity: .45; cursor: not-allowed; }
+    .btn--small { min-height: var(--touch); padding: 0 14px; font-size: .9375rem; }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); z-index: 60; opacity: 0; pointer-events: none;
+      max-width: min(92vw, 420px); padding: 12px 16px; border-radius: var(--radius); background: var(--text); color: #fff; transition: opacity .2s, transform .2s; }
+    .toast.is-open { opacity: 1; transform: translateX(-50%); }
+    dialog.dlg { width: min(480px, 94vw); padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    dialog.dlg::backdrop { background: rgba(23,53,43,.55); }
+    .dlg__head, .dlg__foot { padding: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .dlg__head { border-bottom: 1px solid var(--border); }
+    .dlg__foot { border-top: 1px solid var(--border); justify-content: flex-end; }
+    .dlg__body { padding: 16px; }
+    .pick { display: flex; align-items: center; gap: 12px; min-height: var(--touch); padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; background: var(--panel); }
+    .pick:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+    .pick input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+    .pick .meta { margin-left: auto; color: var(--text-muted); font-size: .8125rem; }
+    .pick-list { display: grid; gap: 8px; grid-template-columns: 1fr; }
+    .field .err { color: var(--danger); font-size: .8125rem; }
+    .field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--danger); }
+    .stack > * + * { margin-top: var(--gap); }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .tabs .tab { text-align: center; }
+    .unread::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--accent); }
+    @media (min-width: 640px) { .pick-list--2 { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body data-role="data-manager">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="11" width="8" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="8" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-reports" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6 M16 4.5a3.5 3.5 0 010 7 M18 14.5c2.2.6 3.5 2.5 3.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-analytics" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shared" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.8l7.6-3.6 M8.2 13.2l7.6 3.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z M10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M12 17v-6 M9.5 13.5L12 11l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <div class="brand">
+      <div>
+        <span class="brand__name">BizBoard</span>
+        <span class="brand__role">Data Manager</span>
+      </div>
+      <button class="icon-btn close-btn" id="close-btn" type="button" aria-label="Close menu">
+        <svg><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav class="nav">
+      <a href="dashboard.html"><svg><use href="#i-dashboard"/></svg>Dashboard</a>
+      <a href="analytics.html"><svg><use href="#i-analytics"/></svg>Analytics</a>
+      <a href="reports.html"><svg><use href="#i-reports"/></svg>Reports</a>
+      <a href="shared-with-me.html"><svg><use href="#i-shared"/></svg>Shared with Me</a>
+      <a href="alerts-inbox.html"><svg><use href="#i-bell"/></svg>Alerts &amp; Inbox</a>
+      <a href="groups.html"><svg><use href="#i-team"/></svg>Groups</a>
+      <a href="settings.html"><svg><use href="#i-settings"/></svg>Settings</a>
+      <a class="role-data-manager" href="data-files.html" aria-current="page"><svg><use href="#i-file"/></svg>Data files</a>
+    </nav>
+    <div class="side-user"><strong>Dương Hoàng Phú</strong>Role: Data Manager</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+      <svg><use href="#i-menu"/></svg>
+    </button>
+    <div class="topbar__title">Data files</div>
+    <span class="avatar" title="Signed-in user">DM</span>
+  </header>
+
+  <main class="content">
+    <div class="page-head">
+      <h1>Data files</h1>
+      <p class="muted">Upload a file, review it and decide whether its data enters BizBoard (FR-065 to FR-074).</p>
+    </div>
+    <section class="card state" id="noaccess" hidden>
+      <h2>No access</h2>
+      <p class="muted">Only the Data Manager can open Data files (NFR-05).</p>
+    </section>
+    <div id="dm">
+    <div class="banner banner--error" id="err" role="alert" hidden><p>This file type is not supported or the file cannot be read. No data was added. Choose another file.</p></div>
+    <section class="card" aria-labelledby="up-t">
+      <h2 id="up-t">Upload a data file</h2>
+      <form id="up" class="stack" novalidate>
+        <div class="field"><label for="file">File (CSV or Excel)</label><input id="file" type="file" accept=".csv,.xlsx" style="padding-top:8px"></div>
+        <div class="actions"><button class="btn" type="submit">Upload and preview</button></div>
+      </form>
+    </section>
+    <section class="card" id="preview" hidden aria-labelledby="pv-t">
+      <h2 id="pv-t">Review before approving</h2>
+      <p class="muted">File: <strong>sales_dec_2026.csv</strong> - 48 KB - 1,250 rows</p>
+      <table class="table" style="margin-top:12px">
+        <thead><tr><th>Date</th><th>Category</th><th>Orders</th><th>Revenue</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Date">2026-12-18</td><td data-label="Category">Online</td><td data-label="Orders">312</td><td data-label="Revenue">38,420</td></tr>
+          <tr><td data-label="Date">2026-12-19</td><td data-label="Category">Retail</td><td data-label="Orders">274</td><td data-label="Revenue">31,905</td></tr>
+        </tbody>
+      </table>
+      <div class="actions" style="margin-top:16px"><button class="btn" type="button" data-say="Approved. Dashboards are refreshing." id="appr">Approve</button><button class="btn btn--ghost" type="button" id="cancel">Close without approving</button></div>
+    </section>
+    <section class="card" id="hist" aria-labelledby="h-t">
+      <h2 id="h-t" style="margin-bottom:8px">Upload history</h2>
+      <table class="table">
+        <thead><tr><th>File</th><th>Uploaded</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          <tr><td data-label="File"><strong>sales_nov_2026.csv</strong></td><td data-label="Uploaded">2026-12-02 10:15</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td><td data-label="Actions"><div class="actions"><button class="btn btn--ghost btn--small" type="button" data-open="rmv">Remove</button></div></td></tr>
+          <tr><td data-label="File"><strong>customers_q4.xlsx</strong></td><td data-label="Uploaded">2026-12-01 16:40</td><td data-label="Status"><span class="badge badge--bad">Rejected</span></td><td data-label="Actions"><div class="actions"><span class="muted">No actions</span></div></td></tr>
+          <tr><td data-label="File"><strong>sales_oct_2026.csv</strong></td><td data-label="Uploaded">2026-11-03 09:00</td><td data-label="Status"><span class="badge">Removed</span></td><td data-label="Actions"><div class="actions"><span class="muted">No actions</span></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="card state" id="h-empty" hidden><h2>No files uploaded yet</h2><p class="muted">Approved files appear here with their status.</p></section>
+    </div>
+    <dialog class="dlg" id="rmv" aria-labelledby="rmv-t">
+      <div class="dlg__head"><h2 id="rmv-t">Remove this file?</h2><button class="icon-btn" type="button" data-close="rmv" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <div class="dlg__body"><p>Its data leaves live dashboards and analytics at the next refresh. Existing PDF snapshots are not changed.</p><div class="banner banner--error" id="rmv-err" role="alert" hidden style="margin-top:12px"><p>The file could not be removed. Try again.</p></div></div>
+      <div class="dlg__foot"><button class="btn btn--ghost" type="button" data-close="rmv">Keep file</button><button class="btn btn--danger" type="button" id="rmv-ok">Remove file</button></div>
+    </dialog>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var q = new URLSearchParams(location.search), state = q.get('state'), toast = $('toast'), tt;
+      function say(m) { toast.textContent = m; toast.classList.add('is-open'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('is-open'); }, 3500); }
+      function open(id) { var d = $(id); if (d && d.showModal) d.showModal(); }
+      function close(id) { var d = $(id); if (d && d.close) d.close(); }
+      document.addEventListener('click', function (e) {
+        var o = e.target.closest('[data-open]'); if (o) { open(o.getAttribute('data-open')); }
+        var c = e.target.closest('[data-close]'); if (c) { close(c.getAttribute('data-close')); }
+        var s = e.target.closest('[data-say]'); if (s) { var cl = s.getAttribute('data-close-after'); if (cl) close(cl); say(s.getAttribute('data-say')); }
+      });
+      $('up').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = $('file').files[0];
+        if (!f || !/\.(csv|xlsx)$/i.test(f.name)) { $('err').hidden = false; $('preview').hidden = true; return; }
+        $('err').hidden = true; $('preview').hidden = false;
+      });
+      $('cancel').addEventListener('click', function () { $('preview').hidden = true; });
+      $('rmv-ok').addEventListener('click', function () { if (state === 'rmverror') { $('rmv-err').hidden = false; } else { close('rmv'); say('File removed'); } });
+      if (state === 'noaccess') { $('dm').hidden = true; $('noaccess').hidden = false; document.body.setAttribute('data-role', 'business-user'); }
+      if (state === 'preview') $('preview').hidden = false;
+      if (state === 'unsupported') $('err').hidden = false;
+      if (state === 'empty') { $('hist').hidden = true; $('h-empty').hidden = false; }
+    })();
+  </script>
+</body>
+</html>
