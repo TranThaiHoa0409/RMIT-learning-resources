@@ -17,7 +17,7 @@
     .chip strong { margin-left: 4px; }
     .banner { display: none; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px; margin-bottom: var(--gap); border-radius: var(--radius); border: 1px solid var(--border); background: var(--panel); }
     .banner.is-open { display: flex; }
-    .banner--error { border-color: var(--danger); background: rgba(248,113,113,.12); }
+    .banner--error { border-color: var(--danger); background: rgba(179,38,30,.07); }
     .banner p { flex: 1 1 220px; }
     .banner .actions { display: flex; gap: 12px; flex-wrap: wrap; }
     .point:focus-visible circle.hit { stroke: var(--accent); stroke-width: 3; }
@@ -37,11 +37,12 @@
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="11" width="8" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="8" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-      <symbol id="i-kpi" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-files" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
       <symbol id="i-reports" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6 M16 4.5a3.5 3.5 0 010 7 M18 14.5c2.2.6 3.5 2.5 3.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-shared" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.8l7.6-3.6 M8.2 13.2l7.6 3.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z M10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 
@@ -57,12 +58,14 @@
     </div>
     <nav class="nav">
       <a href="dashboard.html"><svg><use href="#i-dashboard"/></svg>Dashboard</a>
-      <a href="kpi-trend.html" aria-current="page"><svg><use href="#i-kpi"/></svg>KPIs</a>
-      <a href="#" class="role-data-manager"><svg><use href="#i-files"/></svg>Data files</a>
-      <a href="#"><svg><use href="#i-reports"/></svg>Reports and alerts</a>
-      <a href="#"><svg><use href="#i-team"/></svg>Team</a>
+      <a href="analytics.html" aria-current="page"><svg><use href="#i-analytics"/></svg>Analytics</a>
+      <a href="#"><svg><use href="#i-reports"/></svg>Reports</a>
+      <a href="shared-with-me.html"><svg><use href="#i-shared"/></svg>Shared with Me</a>
+      <a href="#"><svg><use href="#i-bell"/></svg>Alerts &amp; Inbox<span class="count" aria-label="4 unread">4</span></a>
+      <a href="#"><svg><use href="#i-team"/></svg>Groups</a>
       <a href="#"><svg><use href="#i-settings"/></svg>Settings</a>
     </nav>
+    <div class="side-user"><strong>Trần Thái Hòa</strong>Role: Business User</div>
   </aside>
   <div class="scrim" id="scrim"></div>
 
@@ -81,7 +84,7 @@
     </div>
 
     <div class="tabs" role="tablist" aria-label="View">
-      <a class="tab" role="tab" aria-selected="true" href="kpi-trend.html">Trend</a>
+      <a class="tab" role="tab" aria-selected="true" href="analytics.html">Trend</a>
       <a class="tab" role="tab" aria-selected="false" href="period-comparison.html">Compare periods</a>
     </div>
 

@@ -3,26 +3,35 @@
    Larger layouts are added with min-width media queries at the bottom. */
 
 /* ---------- 1. Colour and size tokens ----------
-   Colours were estimated from the three KPI screens in the "Len a2" tab
-   (dark navy page, lighter navy panels, sky-blue accent). Change them here only. */
+   Warm Executive Green theme, taken from the seven UI/UX mockups of the team.
+   Change colours here only. */
 :root {
-  --bg:            #0b1220;  /* page background */
-  --surface:       #131c2e;  /* top bar, sidebar, drawer */
-  --panel:         #1b2740;  /* cards, charts, inputs */
-  --panel-raised:  #24324d;  /* hover, rows inside cards */
-  --border:        #2c3b57;
-  --text:          #e6edf7;
-  --text-muted:    #94a3b8;
-  --accent:        #38bdf8;  /* sky blue: brand, active item, chart line */
-  --accent-ink:    #06222f;  /* text on top of the accent colour */
-  --success:       #34d399;
-  --warning:       #fbbf24;
-  --danger:        #f87171;
+  /* Warm Executive Green: warm light content area, dark green sidebar (from Phu's UI/UX mockups) */
+  --bg:            #f4f1e8;  /* page background */
+  --surface:       #ffffff;  /* dialogs, panels that float */
+  --panel:         #ffffff;  /* cards, charts, inputs */
+  --panel-raised:  #f1ede1;  /* hover, rows inside cards, secondary buttons */
+  --border:        #e3ddcd;
+  --text:          #1f2d27;
+  --text-muted:    #66736b;
+  --accent:        #2d6a4f;  /* primary green: buttons, links, selected, chart line */
+  --accent-ink:    #ffffff;  /* text on top of the accent colour */
+  --accent-soft:   #e4f1e8;  /* selected card or item background */
+  --success:       #1f7a4d;
+  --warning:       #9a6700;
+  --danger:        #b3261e;
 
-  --chart-1: #38bdf8;
-  --chart-2: #a78bfa;
-  --chart-3: #34d399;
-  --chart-grid: #2c3b57;
+  --side-bg:       #17352b;  /* dark green sidebar and phone top bar */
+  --side-text:     #e8efe9;
+  --side-muted:    #9fb5a9;
+  --side-active:   #2f6b4f;
+  --top-bg:        #17352b;
+  --top-text:      #ffffff;
+
+  --chart-1: #2d6a4f;
+  --chart-2: #c08a2e;
+  --chart-3: #3c7d9a;
+  --chart-grid: #e3ddcd;
 
   --touch: 44px;            /* minimum size of any control */
   --topbar-h: 64px;         /* phone top bar */
@@ -63,9 +72,11 @@ a  { color: var(--accent); }
   display: flex; align-items: center; gap: 12px;
   height: var(--topbar-h);
   padding: 0 12px;
-  background: var(--surface);
+  background: var(--top-bg); color: var(--top-text);
   border-bottom: 1px solid var(--border);
 }
+.topbar .icon-btn { color: inherit; }
+.topbar .icon-btn:hover { background: rgba(255,255,255,.12); }
 .topbar__title { flex: 1; font-size: 1.0625rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .icon-btn {
@@ -91,8 +102,7 @@ a  { color: var(--accent); }
   position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
   width: min(280px, 85vw);
   display: flex; flex-direction: column;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
+  background: var(--side-bg); color: var(--side-text);
   transform: translateX(-100%);
   transition: transform 0.2s ease;
   visibility: hidden;
@@ -108,18 +118,26 @@ a  { color: var(--accent); }
 .scrim.is-open { opacity: 1; pointer-events: auto; }
 
 .brand { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px; }
-.brand__name { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
-.brand__role { display: block; margin-top: 2px; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.brand__name { font-size: 1.25rem; font-weight: 700; color: #ffffff; }
+.brand__role { display: block; margin-top: 2px; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--side-muted); }
+.sidebar .icon-btn { color: var(--side-text); }
+.sidebar .icon-btn:hover { background: rgba(255,255,255,.1); }
+.sidebar :focus-visible { outline-color: #b7e4c7; }
 
 .nav { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; overflow-y: auto; }
 .nav a {
   display: flex; align-items: center; gap: 12px;
   min-height: var(--touch); padding: 0 12px;
-  color: var(--text); text-decoration: none;
+  color: var(--side-text); text-decoration: none;
   border-radius: 10px;
 }
-.nav a:hover { background: var(--panel); }
-.nav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.nav a:hover { background: rgba(255,255,255,.08); }
+.nav a[aria-current="page"] { background: var(--side-active); color: #ffffff; font-weight: 600; }
+.nav .count { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: #d64545; color: #fff; font-size: .75rem; font-weight: 700; }
+.nav { flex: 1; }
+.side-user { padding: 16px; border-top: 1px solid rgba(255,255,255,.14); font-size: .8125rem; color: var(--side-muted); }
+.side-user strong { display: block; color: #fff; font-size: .875rem; }
 .nav svg { width: 20px; height: 20px; flex: none; }
 /* "Data files" is only for the Data Manager role */
 .nav .role-data-manager { display: none; }
@@ -138,6 +156,7 @@ body[data-role="data-manager"] .nav .role-data-manager { display: flex; }
 .card + .card { margin-top: var(--gap); }
 .grid > .card { margin-top: 0; }  /* grid already has a gap */
 .card__title { font-size: 0.875rem; color: var(--text-muted); font-weight: 500; }
+.card { box-shadow: 0 1px 2px rgba(31,45,39,.06); }
 
 .grid { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
 
@@ -175,13 +194,14 @@ body[data-role="data-manager"] .nav .role-data-manager { display: flex; }
   border: 0; border-radius: 10px;
   font: inherit; font-weight: 600; cursor: pointer;
 }
-.btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-.btn--danger { background: var(--danger); color: #2a0a0a; }
+a.btn { text-decoration: none; }
+.btn--ghost { background: var(--panel-raised); color: var(--text); border: 1px solid var(--border); }
+.btn--danger { background: var(--danger); color: #ffffff; }
 
 .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--panel-raised); }
-.badge--ok   { color: var(--success); }
-.badge--warn { color: var(--warning); }
-.badge--bad  { color: var(--danger); }
+.badge--ok   { color: var(--success); background: var(--accent-soft); }
+.badge--warn { color: var(--warning); background: #fff1d6; }
+.badge--bad  { color: var(--danger); background: #fdecea; }
 
 /* Charts: drawn as inline SVG, they scale with their box */
 .chart { width: 100%; height: auto; display: block; }
@@ -217,7 +237,8 @@ body[data-role="data-manager"] .nav .role-data-manager { display: flex; }
   .sidebar { transform: none; visibility: visible; width: var(--sidebar-w); z-index: 10; }
   .scrim, .menu-btn, .sidebar .close-btn { display: none; }
   .topbar, .content { margin-left: var(--sidebar-w); }
-  .topbar { padding: 0 24px; }
+  .topbar { padding: 0 24px; --top-bg: var(--bg); --top-text: var(--text); }
+  .topbar .icon-btn:hover { background: var(--panel-raised); }
   .content { max-width: none; margin-right: 0; }
   .grid--3 { grid-template-columns: repeat(3, 1fr); }
   .chart .axis-label { font-size: 12px; }
