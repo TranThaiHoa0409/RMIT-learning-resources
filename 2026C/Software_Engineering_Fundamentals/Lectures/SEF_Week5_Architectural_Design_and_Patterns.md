@@ -347,7 +347,130 @@ Modularity
 - Architectural design decisions include decisions on the type of application, the distribution of the system, the architectural styles to be used.
 - Architectural patterns are foundational solutions that describe the overall structure and organization of software systems.
 
+# Pre-class
+
+## Software Architecture
+
+Architecture is often understood as the high-level model of a thing, which describe critical aspects of said thing, is understandable to its multiple stakeholders, and allows evaluation before the thing is even built.
+
+If you just want to set up a tent, architecture is more than unnecessary overthinking. But if you want to build a house that last for years and can even be upgraded when your needs evolve, then architecture is necessary. The same thing goes for software and software architecture.
+
+### What Does a Software Architecture Entail?
+
+> [...] system is divided into components and how the components interact through interfaces. These components are usually composed of smaller components, but the architecture only includes the components and interfaces that are understood by all developers.
+>
+> Martin Fowler (2003) in Who Needs an Architect?
+
+Software architecture is often represented as simple, informal block diagrams showing entities and relationships.
+
+But even simple software is complex. The front-end and back-end of a system would require at least two different programming languages, and building each part of the system would require a different domain of expertise. How detailed should a developer building a specific part be able to explain the entire system? A software architecture should not overwhelm its developers before they even start working.
+
+Sometimes, people use "architecture" to talk about design to make it sound more important.
+
+Compare the information conveyed in a software architecture chart and a software design chart. How are they similar to or different from each other?
+
+Architecture view of an application
+
+![Architecture view of an application](images/Week5/pre_01_architecture_view.png)
+
+System design view of an application
+
+![System design view of an application](images/Week5/pre_02_system_design_view.png)
+
+Ultimately, an architecture includes all the important elements of a system, whatever the elements may be. But how do we recognise what elements are important in the system? By going through and making decisions.
+
+### Architectural Design Decisions
+
+The architectural design decision-making process will differ depend on the type of system being developed, but generally, you will be asking common questions like:
+
+- What will be the fundamental approach used to structure the system? What architectural patterns or styles might be used? Is there a generic application architecture that can act as a template for the system being designed?
+- What strategy will be used to control the operation of the components in the system? How will the structural components in the system be decomposed into sub-components? How will the system be distributed across hardware cores or processors?
+- What architectural organisation is best for delivering the non-functional requirements of the system?
+- How should the architecture of the system be documented?
+
+Architecture can be defined as "a set of design decision that must be made early in a project," even though Fowler (2003) argues that it's closer to "the decisions you wish you could get right early in a project." As a software architect, you will find yourself facing many design issues, each with its own sub-problems and several alternative solutions, or design options, to resolve them. It is the architect's job to make a design decision on the best option from among the alternatives.
+
+To document the alternatives weighing process, you will use this template:
+
+#### Template for Documenting Architectural Decisions
+
+| Field | | Content |
+|---|---|---|
+| Design issue | | What was the design issue that needed to be solved? |
+| Context | | Why the design issue has been selected under the context of the software system. |
+| Quality attributes | | What quality attributes have been used to select the decision based on the available options. |
+| Architectural options (Repeat for each option) | Identifier | Name of the option |
+| | Description | Short description of the option |
+| | Status | Has this option been accepted or rejected? |
+| | Evaluation | To which extent does this option impacts quality attributes? |
+| | Rationale | Why has this option been accepted or rejected? |
+
+Assignment Note: This template will appear again in your Assignment 3 (In-Class Test) in Week 12.
+
+That is enough musing about software architecture. Anymore than this would overwhelm you too.
+
+## Architectural Designs and Patterns
+
+An architectural pattern is a general solution to a commonly occurring problem in software architecture within a given context — when a pattern is useful and when it is not. This week, you will explore three common architectural patterns: model-view-controller (MVC), microservices, and layered.
+
+### Model-View-Controller (MVC)
+
+The MVC architecture is one of the first approaches to describe software constructs in terms of their responsibilities. It separates the presentation and interaction from the system data, structuring the system into three components that interact with each other:
+
+- **Model** component manages the system data and associated operations on that data.
+- **View** component defines and manages how the data is presented to the user — e.g., chart, diagram or table.
+- **Controller** component manages user interaction — e.g., key presses, mouse clicks and passes these interactions to View and Model.
+
+![MVC components infographic](images/Week5/pre_03_mvc_components.png)
+
+This diagram illustrates the organisation and flow of the Model-View-Controller (MVC) architecture. Model encapsulates application state and notifies view of state change. View renders model, requests model updates, and sends user events to controller. Controller maps user actions to model updates and selects view.
+
+The data and control signals flow in a cycle: The View sends User events to the Controller. The Controller maps those actions, potentially causing a State change in the Model. The View requests a State query (data) from the Model to update the display. The Model sends a Change notification back to the View when its data has been updated. The Controller also provides View selection logic to the View.
+
+Match this web application's MVC responsibilities to its corresponding component.
+
+This diagram shows a web application architecture using the MVC pattern and how it interacts with a browser.
+
+![Web application MVC responsibilities matching](images/Week5/pre_04_mvc_web_application.png)
+
+This pattern is commonly used for designing web-based applications. It allows the data to change independently of its representation and vice versa. However, even when the model and interactions are fairly simple, the MVC architecture can still involve code complexity.
+
+MVC is good for the days when you are solely reliant on a single front-end like a web browser. These days, you may want to use the same back-end service no matter if you were using a mobile app, TV, or even smart refrigerator. For scalability like that, microservices architecture is better than MVC.
+
+### Microservices
+
+The microservices architecture structures an application as a collection of small and deployable services. They communicate over a network, but each service runs in its own process, different programming languages even, so one's failure won't impact the whole application.
+
+You can think of an e-commerce application that has separate services for order, payment, inventory, user management, etc. If the payment service was down, it would just affect customers who were checking out their orders at the time, and other users would still be able to use the app normally.
+
+However, the flexibility of microservices comes with great operational complexities.
+
+![Microservices architecture pattern: a user accessing a Gateway, which routes requests to Service 1, Service 2, Service 3, each with its own database](images/Week5/pre_05_microservices_pattern.png)
+
+Which application do you know or think is using the microservices architecture?
+
+Share their name in the word cloud below.
+
+Do you think the microservices architecture has benefited or disadvantaged the application? Cite any incident(s) that made you think so.
+
+Microservices architecture is not recommended for simple systems due to the complexities associated with it. Instead, you should look into layered architecture.
+
+### Layered
+
+The layered architecture is a relatively straight-forward pattern. It organises the system into a set of layers, where each layer provides a set of services to the layer above it. The lowest-level layers represent the core services that are used throughout system. When a layer's interface or functionalities change, only the next layer is affected.
+
+Take this medical information system as an example of a layered architecture:
+
+![Layered architecture of a medical information system](images/Week5/pre_06_layered_medical_information_system.png)
+
+The layered architecture is appropriate when you need multi-level security (e.g. providing authentication in each layer), and an entire layer of services can be replaced, as long as the interface is maintained. It is also fitting for when you are building new facilities on top of existing systems, or when the development is spread across several teams, with each team responsible for a layer of functionality.
+
+However, in practice, providing a clean separation between layers is often difficult and a high-level layer may interact directly with lower-level layers, rather than through the layer immediately below it. This eventually can result in performance problems.
+
+Ultimately, each architectural pattern has its own advantages and disadvantages, cases where it is useful and where it is not. There is no right or wrong to software architecture design, as long as you can justify your decisions.
+
 ## Further Reading
 
+- [Who Needs an Architect? (Martin Fowler, 2003)](https://martinfowler.com/ieeeSoftware/whoNeedsArchitect.pdf)
 - [Software Architecture: An Introduction (Nenad Medvidovic)](http://ilab.usc.edu/classes/2003cs597f/CS597.ppt)
 - [Towards a UML Profile for Software Product Lines (UML diagram image source)](https://www.researchgate.net/publication/220941908_Towards_a_UML_Profile_for_Software_Product_Lines)
