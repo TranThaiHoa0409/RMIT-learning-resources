@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     [hidden] { display: none !important; }
+    a.tab { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .tab[aria-current="page"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
     .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: var(--panel-raised); font-size: .8125rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--gap); }
     .banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: var(--gap); border-radius: var(--radius); border: 1px solid var(--border); background: var(--accent-soft); }
@@ -97,6 +99,7 @@
       <p class="muted">Only the Data Manager can open Data files (NFR-05).</p>
     </section>
     <div id="dm">
+    <nav class="tabs" aria-label="Data Manager pages"><a class="tab" href="data-files.html" aria-current="page">Files</a><a class="tab" href="action-log.html">Action log</a></nav>
     <div class="banner banner--error" id="err" role="alert" hidden><p>This file type is not supported or the file cannot be read. No data was added. Choose another file.</p></div>
     <section class="card" aria-labelledby="up-t">
       <h2 id="up-t">Upload a data file</h2>
@@ -115,16 +118,20 @@
           <tr><td data-label="Date">2026-12-19</td><td data-label="Category">Retail</td><td data-label="Orders">274</td><td data-label="Revenue">31,905</td></tr>
         </tbody>
       </table>
-      <div class="actions" style="margin-top:16px"><button class="btn" type="button" data-say="Approved. Dashboards are refreshing." id="appr">Approve</button><button class="btn btn--ghost" type="button" id="cancel">Close without approving</button></div>
+      <div class="banner banner--error" id="ap-err" role="alert" hidden style="margin-top:16px"><p>The data could not be added. No data was added. Try again.</p></div>
+      <div class="actions" style="margin-top:16px"><button class="btn" type="button" id="appr">Approve</button><button class="btn btn--ghost" type="button" id="cancel">Close without approving</button></div>
     </section>
     <section class="card" id="hist" aria-labelledby="h-t">
       <h2 id="h-t" style="margin-bottom:8px">Upload history</h2>
-      <table class="table">
-        <thead><tr><th>File</th><th>Uploaded</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
-        <tbody>
-          <tr><td data-label="File"><strong>sales_nov_2026.csv</strong></td><td data-label="Uploaded">2026-12-02 10:15</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td><td data-label="Actions"><div class="actions"><button class="btn btn--ghost btn--small" type="button" data-open="rmv">Remove</button></div></td></tr>
-          <tr><td data-label="File"><strong>customers_q4.xlsx</strong></td><td data-label="Uploaded">2026-12-01 16:40</td><td data-label="Status"><span class="badge badge--bad">Rejected</span></td><td data-label="Actions"><div class="actions"><span class="muted">No actions</span></div></td></tr>
-          <tr><td data-label="File"><strong>sales_oct_2026.csv</strong></td><td data-label="Uploaded">2026-11-03 09:00</td><td data-label="Status"><span class="badge">Removed</span></td><td data-label="Actions"><div class="actions"><span class="muted">No actions</span></div></td></tr>
+      <p class="muted" style="margin-bottom:12px">Newest upload first (FR-070).</p>
+      <div class="field" style="margin-bottom:12px"><label for="hs">Search by file name</label><input id="hs" type="search" placeholder="File name"></div>
+      <div class="state" id="h-nomatch" hidden style="padding:16px"><p>No file name matches your search.</p><div class="actions" style="justify-content:center;margin-top:12px"><button class="btn btn--small" type="button" id="hs-clear">Clear search</button></div></div>
+      <table class="table" id="h-table">
+        <thead><tr><th>File</th><th>Uploaded</th><th>Uploaded by</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody id="h-body">
+          <tr data-name="sales_nov_2026.csv"><td data-label="File"><strong>sales_nov_2026.csv</strong></td><td data-label="Uploaded">2026-12-02 10:15</td><td data-label="Uploaded by">Dương Hoàng Phú</td><td data-label="Status"><span class="badge badge--ok">Approved</span></td><td data-label="Actions"><div class="actions"><button class="btn btn--ghost btn--small" type="button" data-open="rmv">Remove</button></div></td></tr>
+          <tr data-name="customers_q4.xlsx"><td data-label="File"><strong>customers_q4.xlsx</strong></td><td data-label="Uploaded">2026-12-01 16:40</td><td data-label="Uploaded by">Dương Hoàng Phú</td><td data-label="Status"><span class="badge badge--bad">Rejected</span></td><td data-label="Actions"><div class="actions"><span class="muted">No actions</span></div></td></tr>
+          <tr data-name="sales_oct_2026.csv"><td data-label="File"><strong>sales_oct_2026.csv</strong></td><td data-label="Uploaded">2026-11-03 09:00</td><td data-label="Uploaded by">Dương Hoàng Phú</td><td data-label="Status"><span class="badge">Removed</span></td><td data-label="Actions"><div class="actions"><span class="muted">No actions</span></div></td></tr>
         </tbody>
       </table>
     </section>
@@ -157,10 +164,20 @@
         if (!f || !/\.(csv|xlsx)$/i.test(f.name)) { $('err').hidden = false; $('preview').hidden = true; return; }
         $('err').hidden = true; $('preview').hidden = false;
       });
-      $('cancel').addEventListener('click', function () { $('preview').hidden = true; });
+      $('cancel').addEventListener('click', function () { $('preview').hidden = true; $('ap-err').hidden = true; });
+      $('appr').addEventListener('click', function () { if (state === 'approveerror') { $('ap-err').hidden = false; } else { $('ap-err').hidden = true; say('Approved. Dashboards are refreshing.'); } });
+      function filt() {
+        var v = $('hs').value.trim().toLowerCase(), n = 0;
+        [].forEach.call($('h-body').rows, function (r) { var ok = !v || r.dataset.name.toLowerCase().indexOf(v) > -1; r.hidden = !ok; if (ok) n++; });
+        $('h-table').hidden = n === 0; $('h-nomatch').hidden = n > 0;
+      }
+      $('hs').addEventListener('input', filt);
+      $('hs-clear').addEventListener('click', function () { $('hs').value = ''; filt(); });
       $('rmv-ok').addEventListener('click', function () { if (state === 'rmverror') { $('rmv-err').hidden = false; } else { close('rmv'); say('File removed'); } });
       if (state === 'noaccess') { $('dm').hidden = true; $('noaccess').hidden = false; document.body.setAttribute('data-role', 'business-user'); }
       if (state === 'preview') $('preview').hidden = false;
+      if (state === 'approveerror') { $('preview').hidden = false; $('ap-err').hidden = false; }
+      if (state === 'nomatch') { $('hs').value = 'zzz'; filt(); }
       if (state === 'unsupported') $('err').hidden = false;
       if (state === 'empty') { $('hist').hidden = true; $('h-empty').hidden = false; }
     })();

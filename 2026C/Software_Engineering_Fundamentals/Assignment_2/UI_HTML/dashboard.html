@@ -88,11 +88,11 @@
     <nav class="nav">
       <a href="dashboard.html" aria-current="page"><svg><use href="#i-dashboard"/></svg>Dashboard</a>
       <a href="analytics.html"><svg><use href="#i-analytics"/></svg>Analytics</a>
-      <a href="#"><svg><use href="#i-reports"/></svg>Reports</a>
+      <a href="reports.html"><svg><use href="#i-reports"/></svg>Reports</a>
       <a href="shared-with-me.html"><svg><use href="#i-shared"/></svg>Shared with Me</a>
-      <a href="#"><svg><use href="#i-bell"/></svg>Alerts &amp; Inbox<span class="count" aria-label="4 unread">4</span></a>
-      <a href="#"><svg><use href="#i-team"/></svg>Groups</a>
-      <a href="#"><svg><use href="#i-settings"/></svg>Settings</a>
+      <a href="alerts-inbox.html"><svg><use href="#i-bell"/></svg>Alerts &amp; Inbox<span class="count" aria-label="4 unread">4</span></a>
+      <a href="groups.html"><svg><use href="#i-team"/></svg>Groups</a>
+      <a href="settings.html"><svg><use href="#i-settings"/></svg>Settings</a>
     </nav>
     <div class="side-user"><strong>Trần Thái Hòa</strong>Role: Business User</div>
   </aside>
@@ -149,6 +149,12 @@
     <div class="banner" id="load-error" role="alert">
       <p>We could not load the KPIs for this period. The previous period is still shown.</p>
       <button class="btn btn--ghost" id="retry" type="button">Retry</button>
+    </div>
+
+    <!-- FR-010: saving or capturing fails. Shown with ?state=saveerror and ?state=captureerror -->
+    <div class="banner" id="act-error" role="alert">
+      <p id="act-error-text"></p>
+      <button class="btn btn--ghost" id="act-retry" type="button">Retry</button>
     </div>
 
     <div class="grid grid--3" id="widgets">
@@ -309,9 +315,14 @@
     // Error state: dashboard.html?state=error
     if (/[?&]state=error/.test(location.search)) $('load-error').classList.add('is-open');
     $('retry').addEventListener('click', function () { $('load-error').classList.remove('is-open'); });
+    var st = (location.search.match(/[?&]state=([a-z]+)/) || [])[1];
+    var actMsg = { saveerror: 'We could not save your changes. Your previous widgets and layout are kept.', captureerror: 'We could not capture the snapshot. No snapshot was saved.' };
+    function actFail(k) { $('act-error-text').textContent = actMsg[k]; $('act-error').classList.add('is-open'); }
+    if (actMsg[st]) actFail(st);
+    $('act-retry').addEventListener('click', function () { $('act-error').classList.remove('is-open'); });
 
     // Capture (UC-005): default name is the date and time
-    $('capture').addEventListener('click', function () { say('Snapshot saved as 2026-12-19 14:05. Find it in your snapshot list.'); });
+    $('capture').addEventListener('click', function () { if (st === 'captureerror') { actFail('captureerror'); return; } say('Snapshot saved as 2026-12-19 14:05. Find it in your snapshot list.'); });
 
     // Move widgets: drag and drop, or arrow keys on the handle (FR-006)
     var grid = $('widgets'), dragged = null;
@@ -346,7 +357,7 @@
     $('cat-cancel').addEventListener('click', cancel); $('cat-x').addEventListener('click', cancel);
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); cancel(); });
     $('cat-reset').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = b.getAttribute('data-def') === '1'; }); refresh(); });
-    $('cat-save').addEventListener('click', function () { dlg.close(); say('Widgets saved to your account.'); });
+    $('cat-save').addEventListener('click', function () { dlg.close(); if (st === 'saveerror') { actFail('saveerror'); return; } say('Widgets saved to your account.'); });
     dlg.addEventListener('change', refresh);
     function filter() {
       var q = $('cat-search').value.trim().toLowerCase(), shown = 0;

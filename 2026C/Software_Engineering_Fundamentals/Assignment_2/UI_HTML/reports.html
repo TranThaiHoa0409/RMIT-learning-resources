@@ -94,6 +94,7 @@
     </div>
     <div class="banner banner--error" id="err" role="alert" hidden><p>The report could not be generated. Nothing was saved. Try again.</p><button class="btn btn--small" type="button" data-say="Retrying...">Retry</button></div>
     <div class="banner banner--warn" id="nodata" role="alert" hidden><p>No data for the selected KPIs in this period, so no report was created. Change the period or the KPIs.</p></div>
+    <div class="banner banner--warn" id="partial" role="alert" hidden><p><strong>No data for: Customer Retention Rate.</strong> Generate the report without it, or cancel and nothing is created.</p><div class="actions"><button class="btn btn--small" type="button" id="p-go">Generate without it</button><button class="btn btn--ghost btn--small" type="button" id="p-cancel">Cancel</button></div></div>
     <section class="card" aria-labelledby="gen-t">
       <h2 id="gen-t">Generate a PDF report</h2>
       <form id="gen" class="stack" novalidate>
@@ -126,8 +127,8 @@
       <table class="table">
         <thead><tr><th>Name</th><th>Period</th><th>Generated</th><th>Schedule</th><th><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>
-          <tr><td data-label="Name"><strong>Last 7 days - 2026-12-19 14:05</strong></td><td data-label="Period">13 to 19 Dec 2026</td><td data-label="Generated">2026-12-19 14:05</td><td data-label="Schedule"><span class="badge badge--ok">Weekly</span></td><td data-label="Actions"><div class="actions"><button class="btn btn--ghost btn--small" type="button" data-say="Download started">Download</button><button class="btn btn--ghost btn--small" type="button" data-open="share">Share</button><button class="btn btn--ghost btn--small" type="button" data-open="stop">Cancel schedule</button></div></td></tr>
-          <tr><td data-label="Name"><strong>This month - 2026-12-01 09:00</strong></td><td data-label="Period">1 to 20 Dec 2026</td><td data-label="Generated">2026-12-01 09:00</td><td data-label="Schedule"><span class="badge">None</span></td><td data-label="Actions"><div class="actions"><button class="btn btn--ghost btn--small" type="button" data-say="Download started">Download</button><button class="btn btn--ghost btn--small" type="button" data-open="share">Share</button></div></td></tr>
+          <tr><td data-label="Name"><strong>Last 7 days - 2026-12-19 14:05</strong> <span class="chip" style="margin-left:6px">Shared with Finance Team</span></td><td data-label="Period">13 to 19 Dec 2026</td><td data-label="Generated">2026-12-19 14:05</td><td data-label="Schedule"><span class="badge badge--ok">Weekly</span></td><td data-label="Actions"><div class="actions"><a class="btn btn--ghost btn--small" href="report-view.html">View</a><button class="btn btn--ghost btn--small" type="button" data-say="Download started">Download</button><button class="btn btn--ghost btn--small" type="button" data-open="share">Share</button><button class="btn btn--ghost btn--small" type="button" data-open="unshare">Stop sharing</button><button class="btn btn--ghost btn--small" type="button" data-open="stop">Cancel schedule</button></div></td></tr>
+          <tr><td data-label="Name"><strong>This month - 2026-12-01 09:00</strong></td><td data-label="Period">1 to 20 Dec 2026</td><td data-label="Generated">2026-12-01 09:00</td><td data-label="Schedule"><span class="badge">None</span></td><td data-label="Actions"><div class="actions"><a class="btn btn--ghost btn--small" href="report-view.html?name=2">View</a><button class="btn btn--ghost btn--small" type="button" data-say="Download started">Download</button><button class="btn btn--ghost btn--small" type="button" data-open="share">Share</button></div></td></tr>
         </tbody>
       </table>
     </section>
@@ -136,6 +137,11 @@
       <div class="dlg__head"><h2 id="share-t">Share report</h2><button class="icon-btn" type="button" data-close="share" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
       <div class="dlg__body"><p class="muted" id="share-hint">Choose whole groups. Members get view-only access (FR-041).</p><div class="pick-list" id="share-list" style="margin-top:12px"><label class="pick"><input type="checkbox" checked> Finance Team <span class="meta">12 members</span></label><label class="pick"><input type="checkbox"> Executive Sales <span class="meta">7 members</span></label></div><p class="muted" id="nogroup" hidden>You do not belong to any group, so sharing is turned off (FR-042).</p></div>
       <div class="dlg__foot"><button class="btn btn--ghost" type="button" data-close="share">Cancel</button><button class="btn" id="share-ok" type="button" data-say="Report shared. Members were notified." data-close-after="share">Share</button></div>
+    </dialog>
+    <dialog class="dlg" id="unshare" aria-labelledby="unshare-t">
+      <div class="dlg__head"><h2 id="unshare-t">Stop sharing this report?</h2><button class="icon-btn" type="button" data-close="unshare" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <div class="dlg__body"><p>Everyone it was shared with loses access now and it leaves their Shared with Me list (FR-044).</p></div>
+      <div class="dlg__foot"><button class="btn btn--ghost" type="button" data-close="unshare">Keep sharing</button><button class="btn btn--danger" type="button" data-say="Sharing stopped" data-close-after="unshare">Stop sharing</button></div>
     </dialog>
     <dialog class="dlg" id="stop" aria-labelledby="stop-t">
       <div class="dlg__head"><h2 id="stop-t">Cancel schedule?</h2><button class="icon-btn" type="button" data-close="stop" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
@@ -166,12 +172,18 @@
         $('kpi-err').hidden = !!any;
         var bad = $('period').value === 'custom' && $('to').value < $('from').value;
         $('range-err').hidden = !bad; $('to').setAttribute('aria-invalid', bad ? 'true' : 'false');
+        var nod = [].filter.call(gen.querySelectorAll('input[name=kpi]:checked'), function (i) { return /Customer Retention/.test(i.parentNode.textContent); });
+        if (any && !bad && nod.length) { $('partial').hidden = false; return; }
+        $('partial').hidden = true;
         if (any && !bad) say('Report generated and saved to My reports');
       });
+      $('p-go').addEventListener('click', function () { $('partial').hidden = true; say('Report generated without Customer Retention Rate'); });
+      $('p-cancel').addEventListener('click', function () { $('partial').hidden = true; say('Cancelled. No report was created.'); });
       if (state === 'error') $('err').hidden = false;
       if (state === 'nodata') $('nodata').hidden = false;
       if (state === 'empty') { $('list-card').hidden = true; $('empty').hidden = false; }
       if (state === 'invalid') { $('period').value = 'custom'; $('custom').hidden = false; $('range-err').hidden = false; $('to').setAttribute('aria-invalid','true'); $('kpi-err').hidden = false; }
+      if (state === 'partial') { [].forEach.call(gen.querySelectorAll('input[name=kpi]'), function (i) { if (/Customer Retention/.test(i.parentNode.textContent)) i.checked = true; }); $('partial').hidden = false; }
       if (state === 'nogroup') { $('share-list').hidden = true; $('share-hint').hidden = true; $('nogroup').hidden = false; $('share-ok').disabled = true; }
     })();
   </script>

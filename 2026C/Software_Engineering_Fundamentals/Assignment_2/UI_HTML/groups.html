@@ -139,21 +139,30 @@
       </section>
     </section>
     <section id="p-log" aria-label="Membership activity log" hidden>
-      <section class="card">
+      <div class="field-row field-row--2" style="margin-bottom:12px">
+        <div class="field"><label for="lg">Group</label><select id="lg"><option value="">All groups</option><option>Finance Team</option><option>Executive Sales</option></select></div>
+        <div class="field"><label for="lu">User</label><select id="lu"><option value="">All users</option><option>Lê Trọng Minh Tâm</option><option>Nguyễn Văn An</option><option>Dương Hoàng Phú</option></select></div>
+      </div>
+      <div class="field-row field-row--2">
+        <div class="field"><label for="lf">From</label><input id="lf" type="date"></div>
+        <div class="field"><label for="lt">To</label><input id="lt" type="date"></div>
+      </div>
+      <section class="card" id="log-card">
         <table class="table">
-          <thead><tr><th>When</th><th>Action</th><th>By</th></tr></thead>
-          <tbody>
-            <tr><td data-label="When">2026-12-20 08:30</td><td data-label="Action">Added Lê Trọng Minh Tâm to Executive Sales</td><td data-label="By">Lê Minh Quân</td></tr>
-            <tr><td data-label="When">2026-12-18 17:12</td><td data-label="Action">Deactivated Nguyễn Văn An</td><td data-label="By">Lê Minh Quân</td></tr>
-            <tr><td data-label="When">2026-12-17 10:02</td><td data-label="Action">Created group Finance Team</td><td data-label="By">Lê Minh Quân</td></tr>
+          <thead><tr><th>When</th><th>By</th><th>Action</th><th>User</th><th>Group</th></tr></thead>
+          <tbody id="log-body">
+            <tr data-group="Executive Sales" data-user="Lê Trọng Minh Tâm" data-date="2026-12-20"><td data-label="When">2026-12-20 08:30</td><td data-label="By">Lê Minh Quân</td><td data-label="Action">Added to group</td><td data-label="User">Lê Trọng Minh Tâm</td><td data-label="Group">Executive Sales</td></tr>
+            <tr data-group="" data-user="Nguyễn Văn An" data-date="2026-12-18"><td data-label="When">2026-12-18 17:12</td><td data-label="By">Lê Minh Quân</td><td data-label="Action">Deactivated account</td><td data-label="User">Nguyễn Văn An</td><td data-label="Group">-</td></tr>
+            <tr data-group="Finance Team" data-user="Dương Hoàng Phú" data-date="2026-12-17"><td data-label="When">2026-12-17 10:02</td><td data-label="By">Lê Minh Quân</td><td data-label="Action">Removed from group</td><td data-label="User">Dương Hoàng Phú</td><td data-label="Group">Finance Team</td></tr>
           </tbody>
         </table>
       </section>
+      <section class="card state" id="log-empty" hidden><h2>No membership activity records found</h2><p class="muted">Change the filters to see more entries.</p><div class="actions" style="justify-content:center;margin-top:12px"><button class="btn btn--small" type="button" id="log-clear">Clear filters</button></div></section>
     </section>
     </div>
     <dialog class="dlg" id="roster" aria-labelledby="roster-t">
       <div class="dlg__head"><h2 id="roster-t">Finance Team - members</h2><button class="icon-btn" type="button" data-close="roster" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-      <div class="dlg__body"><div class="field"><label for="find">Add an active user (name or email)</label><input id="find" type="search" placeholder="Search"></div><p class="muted" id="nomatch" hidden style="margin-top:8px">No matching active users found.</p><div class="pick-list" style="margin-top:12px"><div class="pick" style="cursor:default">Trần Thái Hòa <span class="meta"><button class="btn btn--ghost btn--small" type="button" data-open="rm">Remove</button></span></div><div class="pick" style="cursor:default">Lê Trọng Minh Tâm <span class="meta"><button class="btn btn--ghost btn--small" type="button" data-open="rm">Remove</button></span></div></div></div>
+      <div class="dlg__body"><div class="field"><label for="find">Add an active user (name or email)</label><input id="find" type="search" placeholder="Search"></div><p class="muted" id="nomatch" hidden style="margin-top:8px">No matching active users found.</p><div class="pick-list" id="res" style="margin-top:12px" hidden></div><p class="muted" style="margin-top:8px">Deactivated accounts are not listed.</p><div class="pick-list" style="margin-top:12px"><div class="pick" style="cursor:default">Trần Thái Hòa <span class="meta"><button class="btn btn--ghost btn--small" type="button" data-open="rm">Remove</button></span></div><div class="pick" style="cursor:default">Lê Trọng Minh Tâm <span class="meta"><button class="btn btn--ghost btn--small" type="button" data-open="rm">Remove</button></span></div></div></div>
       <div class="dlg__foot"><button class="btn" type="button" data-close="roster">Done</button></div>
     </dialog>
     <dialog class="dlg" id="rename" aria-labelledby="rename-t">
@@ -173,8 +182,8 @@
     </dialog>
     <dialog class="dlg" id="deact" aria-labelledby="deact-t">
       <div class="dlg__head"><h2 id="deact-t">Deactivate this account?</h2><button class="icon-btn" type="button" data-close="deact" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-      <div class="dlg__body"><p>Their sessions end now, sign-in is blocked and their shared items are unshared.</p></div>
-      <div class="dlg__foot"><button class="btn btn--ghost" type="button" data-close="deact">Cancel</button><button class="btn btn--danger" type="button" data-say="Account deactivated" data-close-after="deact">Deactivate</button></div>
+      <div class="dlg__body"><p>Their sessions end now, sign-in is blocked and their shared items are unshared.</p><div class="banner banner--error" id="deact-err" role="alert" hidden style="margin-top:12px"><p>The account could not be deactivated. It is still active. Try again.</p></div></div>
+      <div class="dlg__foot"><button class="btn btn--ghost" type="button" data-close="deact">Cancel</button><button class="btn btn--danger" type="button" id="deact-ok">Deactivate</button></div>
     </dialog>
   </main>
 
@@ -198,6 +207,37 @@
         });
       }
       tabs({ 't-groups': 'p-groups', 't-acc': 'p-acc', 't-log': 'p-log' });
+      $('deact-ok').addEventListener('click', function () { if (state === 'deacterror') { $('deact-err').hidden = false; } else { close('deact'); say('Account deactivated'); } });
+      // Roster search (FR-054): active users only, existing members cannot be added again
+      var users = [{ n: 'Nguyễn Thị Lan', e: 'lan.nguyen@example.com', m: false }, { n: 'Phạm Quốc Bảo', e: 'bao.pham@example.com', m: false }, { n: 'Lê Trọng Minh Tâm', e: 'tam.le@example.com', m: true }];
+      function search() {
+        var v = $('find').value.trim().toLowerCase(), box = $('res'); box.innerHTML = '';
+        if (!v) { box.hidden = true; $('nomatch').hidden = true; return; }
+        var hits = users.filter(function (u) { return (u.n + ' ' + u.e).toLowerCase().indexOf(v) > -1; });
+        $('nomatch').hidden = hits.length > 0; box.hidden = hits.length === 0;
+        hits.forEach(function (u) {
+          var row = document.createElement('div'); row.className = 'pick'; row.style.cursor = 'default';
+          var info = document.createElement('span'); info.style.cssText = 'flex:1;min-width:0';
+          info.appendChild(document.createTextNode(u.n)); info.appendChild(document.createElement('br'));
+          var em = document.createElement('span'); em.className = 'muted'; em.textContent = u.e; info.appendChild(em); row.appendChild(info);
+          var meta = document.createElement('span'); meta.className = 'meta';
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--ghost btn--small';
+          if (u.m) { b.textContent = 'Member'; b.disabled = true; } else { b.textContent = 'Add'; b.addEventListener('click', function () { say('Member added'); }); }
+          meta.appendChild(b); row.appendChild(meta); box.appendChild(row);
+        });
+      }
+      $('find').addEventListener('input', search);
+      // Activity log filters (FR-061)
+      function applyLog() {
+        var g = $('lg').value, u = $('lu').value, a = $('lf').value, b = $('lt').value, shown = 0;
+        [].forEach.call($('log-body').rows, function (r) {
+          var ok = (!g || r.dataset.group === g) && (!u || r.dataset.user === u) && (!a || r.dataset.date >= a) && (!b || r.dataset.date <= b);
+          r.hidden = !ok; if (ok) shown++;
+        });
+        $('log-card').hidden = shown === 0; $('log-empty').hidden = shown > 0;
+      }
+      ['lg', 'lu', 'lf', 'lt'].forEach(function (id) { $(id).addEventListener('change', applyLog); });
+      $('log-clear').addEventListener('click', function () { ['lg', 'lu', 'lf', 'lt'].forEach(function (id) { $(id).value = ''; }); applyLog(); });
       function gerr(m) { $('gerr').textContent = m; $('gerr').hidden = !m; $('gname').setAttribute('aria-invalid', m ? 'true' : 'false'); }
       $('gform').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -210,7 +250,10 @@
       if (state === 'noaccess') { $('admin').hidden = true; $('noaccess').hidden = false; document.body.setAttribute('data-role', 'business-user'); }
       if (state === 'empty') { $('g-list').hidden = true; $('g-empty').hidden = false; }
       if (state === 'duplicate') { $('gname').value = 'finance team'; gerr('A group with this name already exists.'); }
-      if (state === 'nomatch') { open('roster'); $('find').value = 'zzz'; $('nomatch').hidden = false; }
+      if (state === 'nomatch') { open('roster'); $('find').value = 'zzz'; search(); }
+      if (state === 'search') { open('roster'); $('find').value = 'n'; search(); }
+      if (state === 'nolog') { $('t-log').click(); $('lg').value = 'Executive Sales'; $('lu').value = 'Nguyễn Văn An'; applyLog(); }
+      if (state === 'deacterror') { $('t-acc').click(); open('deact'); $('deact-err').hidden = false; }
     })();
   </script>
 </body>

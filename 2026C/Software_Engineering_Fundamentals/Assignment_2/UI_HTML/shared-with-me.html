@@ -63,11 +63,11 @@
     <nav class="nav">
       <a href="dashboard.html"><svg><use href="#i-dashboard"/></svg>Dashboard</a>
       <a href="analytics.html"><svg><use href="#i-analytics"/></svg>Analytics</a>
-      <a href="#"><svg><use href="#i-reports"/></svg>Reports</a>
+      <a href="reports.html"><svg><use href="#i-reports"/></svg>Reports</a>
       <a href="shared-with-me.html" aria-current="page"><svg><use href="#i-shared"/></svg>Shared with Me</a>
-      <a href="#"><svg><use href="#i-bell"/></svg>Alerts &amp; Inbox<span class="count" aria-label="4 unread">4</span></a>
-      <a href="#"><svg><use href="#i-team"/></svg>Groups</a>
-      <a href="#"><svg><use href="#i-settings"/></svg>Settings</a>
+      <a href="alerts-inbox.html"><svg><use href="#i-bell"/></svg>Alerts &amp; Inbox<span class="count" aria-label="4 unread">4</span></a>
+      <a href="groups.html"><svg><use href="#i-team"/></svg>Groups</a>
+      <a href="settings.html"><svg><use href="#i-settings"/></svg>Settings</a>
     </nav>
     <div class="side-user"><strong>Trần Thái Hòa</strong>Role: Business User</div>
   </aside>
@@ -84,20 +84,21 @@
   <main class="content">
     <div class="page-head">
       <h1>Shared with Me</h1>
-      <p class="muted">Snapshots that other members shared with your groups. You can only view them (FR-018, FR-019).</p>
+      <p class="muted">Snapshots and reports that other members shared with your groups. You can only view them (FR-018, FR-019, FR-043).</p>
     </div>
-    <section class="card" id="list-card" aria-label="Shared snapshots">
+    <section class="card" id="list-card" aria-label="Shared items">
       <table class="table">
-        <thead><tr><th>Name (date and time captured)</th><th>Shared by</th><th>Group</th><th><span class="sr-only">Actions</span></th></tr></thead>
+        <thead><tr><th>Name</th><th>Type</th><th>Shared by</th><th>Group</th><th><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>
-          <tr><td data-label="Name (date and time captured)"><strong>2026-12-19 14:05</strong></td><td data-label="Shared by">Trần Thái Hòa</td><td data-label="Group"><span class="chip">Finance Team</span></td><td data-label="Actions"><div class="actions"><a class="btn" href="snapshot-view.html?mode=shared&amp;name=2026-12-19%2014:05">View</a></div></td></tr>
-          <tr><td data-label="Name (date and time captured)"><strong>2026-12-15 11:20</strong></td><td data-label="Shared by">Lê Trọng Minh Tâm</td><td data-label="Group"><span class="chip">Executive Sales</span></td><td data-label="Actions"><div class="actions"><a class="btn" href="snapshot-view.html?mode=shared&amp;name=2026-12-15%2011:20">View</a></div></td></tr>
+          <tr><td data-label="Name"><strong>2026-12-19 14:05</strong></td><td data-label="Type"><span class="badge">Snapshot</span></td><td data-label="Shared by">Trần Thái Hòa</td><td data-label="Group"><span class="chip">Finance Team</span></td><td data-label="Actions"><div class="actions"><a class="btn" href="snapshot-view.html?mode=shared&amp;name=2026-12-19%2014:05">View</a></div></td></tr>
+          <tr><td data-label="Name"><strong>2026-12-15 11:20</strong></td><td data-label="Type"><span class="badge">Snapshot</span></td><td data-label="Shared by">Lê Trọng Minh Tâm</td><td data-label="Group"><span class="chip">Executive Sales</span></td><td data-label="Actions"><div class="actions"><a class="btn" href="snapshot-view.html?mode=shared&amp;name=2026-12-15%2011:20">View</a></div></td></tr>
+          <tr><td data-label="Name"><strong>Last 30 days - 2026-12-18 09:00</strong></td><td data-label="Type"><span class="badge badge--ok">PDF report</span></td><td data-label="Shared by">Lê Minh Quân</td><td data-label="Group"><span class="chip">Finance Team</span></td><td data-label="Actions"><div class="actions"><a class="btn" href="report-view.html?mode=shared">View</a></div></td></tr>
         </tbody>
       </table>
     </section>
     <section class="card state" id="empty" hidden>
       <h2>Nothing shared with you yet</h2>
-      <p class="muted">Snapshots shared with your groups will appear here as view-only copies.</p>
+      <p class="muted">Snapshots and reports shared with your groups will appear here as view-only copies.</p>
     </section>
   </main>
 
