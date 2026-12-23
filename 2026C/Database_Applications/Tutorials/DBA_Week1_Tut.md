@@ -64,7 +64,7 @@ Write SQL queries to answer the following questions. Questions marked (*) are mo
 
 An Order relation is created to store orders for a shop. The structure of the relation is as follows:
 
-```
+```text
 Order (
   OrderID,
   CustomerID,
@@ -78,3 +78,7 @@ Order (
 An order must belong to a single customer. There can be multiple products in an order. For this exercise, assume that each product has a unique `ProductID` and a `ProductName`, and that a product can appear in multiple orders. The `Products` field contains a list of the products in that order.
 
 Normalize the Order relation to 1NF, 2NF, and 3NF. At each stage, show the resulting relations, identify their primary keys, and explain which dependency or normalization rule motivates each change. In your final design, identify any foreign keys needed to link orders, customers, and products.
+
+## Further Reading
+
+- [Week 1 Sample DB SQL](https://github.com/TomHuynhSG/ISYS2099-ISYS3434-database-applications/raw/refs/heads/main/dataset/company_innodb_withkey.sql)

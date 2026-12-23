@@ -1,3 +1,14 @@
+# Today's plan
+
+| # | Part | Content | Time |
+|---|---|---|---|
+| 01 | Course Overview | How the course runs, assessments and how to succeed | ≈ 15 min |
+| 02 | Data Modeling & ER Diagrams | Entities, relationships and reading the tutorial diagram | ≈ 20 min |
+| 03 | Relational Model & Normalization | Keys, mapping ER to tables, and 1NF → 2NF → 3NF | ≈ 30 min |
+| 04 | SQL Review | DDL, DML, joins, grouping and four query patterns | ≈ 25 min |
+
+Then the tutorial (1.5 h): install MySQL, load the sample COMPANY database, write 12 SQL queries and normalize an Order table.
+
 # Data Modeling & ER Diagrams
 
 ## From the real world to a running database
@@ -31,6 +42,10 @@
 | Multivalued | Can hold several values | Phone numbers |
 | Key | Uniquely identifies each entity | StudentID |
 
+![attribute types of the STUDENT entity](images/Week1/15_attribute_types.png)
+
+Your turn · 2 min · answer in the chat: list simple, composite, derived and multivalued attributes of an RMIT student.
+
 ## Relationship cardinality: 1:1, 1:N, M:N
 
 | Cardinality | Name | Example | Explanation |
@@ -53,6 +68,8 @@
 | Total | double line | Every department has a manager |
 
 ![degree and participation](images/Week1/17_degree_participation.png)
+
+Your turn · 3 min: sketch a shopping-cart app (Customer, Cart, Product, Order…). In the chat: which relationships are 1:1, 1:N or M:N? Which participations are total?
 
 ## Entity types: regular, weak, associative
 
@@ -130,6 +147,67 @@ Instance: the actual rows at one moment: changes with every INSERT, UPDATE, DELE
 - 1:N → foreign key on the N side (Employed)
 
 ![mapping Works and Employed](images/Week1/25_mapping_works_employed.png)
+
+## Your turn: map the tutorial ER diagram
+
+On your own · 6 min: apply the six rules in order.
+
+![tutorial Chen ER diagram to map](images/Week1/20_company_chen_er_diagram.png)
+
+| # | Rule | Applies to |
+|---|---|---|
+| 1 | One table per strong entity | EMPLOYEE, DEPARTMENT, PROJECT |
+| 2 | Weak entity → table with the owner's key | DEPENDENT |
+| 3 | 1:1 and 1:N → foreign keys | Manages, Employed, Assigned to, Supervision |
+| 4 | M:N → new table | Works |
+| 5 | Multivalued → new table | locations |
+| 6 | Derived → don't store | number_of_employees |
+
+Post in the chat: how many tables? What is each primary key?
+
+## One possible mapping of the COMPANY diagram
+
+| Table | Primary key | Foreign keys | Other columns |
+|---|---|---|---|
+| EMPLOYEE | ssn | supervisor_ssn → EMPLOYEE<br>dept_name → DEPARTMENT | first_name, middle_initial, last_name, birth_date, sex, status, salary, address, dept_start_date |
+| DEPARTMENT | name | manager_ssn → EMPLOYEE | manager_start_date |
+| DEPT_LOCATION | (dept_name, location) | dept_name → DEPARTMENT | |
+| DEPENDENT | (ssn, name) | ssn → EMPLOYEE | sex, birth_date, relationship |
+| PROJECT | name | dept_name → DEPARTMENT | budget, location |
+| WORKS | (ssn, project_name) | ssn → EMPLOYEE<br>project_name → PROJECT | start_date, hours |
+
+number_of_employees is derived → not stored.
+
+The Sample DB script uses its own names and keys: compare on the next slide.
+
+## Check your mapping against the real Sample DB
+
+| Table | Primary key | Foreign keys | Other columns |
+|---|---|---|---|
+| EMPLOYEE | Ssn | Super_ssn → EMPLOYEE<br>**Dno** → DEPARTMENT | Fname, Minit, Lname, Bdate, Address, Sex, Salary |
+| DEPARTMENT | **Dnumber** | Mgr_ssn → EMPLOYEE | Dname (UNIQUE), Mgr_start_date |
+| DEPT_LOCATIONS | (**Dnumber**, Dlocation) | **Dnumber** → DEPARTMENT | |
+| DEPENDENT | (Essn, Dependent_name) | Essn → EMPLOYEE | Sex, Bdate, Relationship |
+| PROJECT | **Pnumber** | **Dnum** → DEPARTMENT | Pname (UNIQUE), Plocation |
+| WORKS_ON | (Essn, **Pno**) | Essn → EMPLOYEE<br>**Pno** → PROJECT | Hours |
+
+**Bold** = a number key (or an FK to one) where we used a name.
+
+- Same 6 tables as our mapping
+- Not in the script: status, budget, start_date of Works and Employed
+- Query with these names: `SHOW TABLES;` `DESCRIBE employee;`
+
+## Extra practice: map the bank ER diagram
+
+Self-study: map this diagram into a relational schema.
+
+![bank ER diagram](images/Week1/29_bank_er_diagram.png)
+
+- CUST-ADDRESS, EMP-ADDRESS are composite → flatten into simple columns
+- EMP-EXP is derived → don't store it
+- PAYMENT is weak: identified through LOAN PAYMENT
+- WORKS-FOR is recursive (Manager / Worker)
+- Cardinalities aren't shown, so write down your assumptions first
 
 # Normalization
 
@@ -288,6 +366,22 @@ ENROLLMENT(StudentID, CourseID, Score)
 | 2NF | "the whole key" | No partial dependencies |
 | 3NF | "nothing but the key" | No transitive dependencies |
 
+## Tutorial bridge: Exercise 2, normalize Order
+
+```text
+Order (OrderID, CustomerID, CustomerName, CustomerPhone, Products, OrderDate)
+```
+
+One customer per order · many products per order · each product has a ProductID and a ProductName
+
+| Step | Ask yourself |
+|---|---|
+| 1NF | Which attribute is not atomic?<br>Give each product its own row.<br>What is the new primary key? |
+| 2NF | Which attributes depend on OrderID alone?<br>Which depend on ProductID alone?<br>Move each group to its own table. |
+| 3NF | Which attributes describe the customer, not the order?<br>CustomerID → … ?<br>Which foreign keys link the tables? |
+
+Self-check: each final table should describe exactly one thing: a customer, an order, a product, or a line on an order.
+
 ## Normalize or denormalize? It's a trade-off
 
 | Normalize when… | Denormalize when… |
@@ -308,8 +402,8 @@ Normalized: fewer anomalies, more JOINs · Denormalized: faster reads, copies to
 |---|---|---|---|
 | DDL | Data Definition | Define structure | CREATE · ALTER · DROP |
 | DML | Data Manipulation | Work with data | SELECT · INSERT · UPDATE · DELETE |
-| DCL | Data Control | Control access | GRANT · REVOKE |
-| TCL | Transaction Control | Group changes safely | COMMIT · ROLLBACK |
+| DCL | Data Control | Control access (→ Week 11) | GRANT · REVOKE |
+| TCL | Transaction Control | Group changes safely (→ Week 6) | COMMIT · ROLLBACK |
 
 Syntax basics:
 
@@ -771,3 +865,7 @@ Work smart:
 - Think in SQL's logical order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
 
 Next week · W2: Database indexing. Your query is instant on 1,000 rows. What happens at 10 million? Also: how database applications are structured.
+
+## Further Reading
+
+- [Database Systems Concepts (O'Reilly), source of the bank ER diagram](https://oreilly.com/library/view/database-systems-concepts/9788177585674)

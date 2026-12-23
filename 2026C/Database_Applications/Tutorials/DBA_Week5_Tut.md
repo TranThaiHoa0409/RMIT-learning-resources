@@ -977,3 +977,7 @@ Think: Why test NOT (NEW.Salary <=> OLD.Salary) rather than NEW.Salary <> OLD.Sa
 #### When you finish
 
 Reload COMPANY (Step S1). The script drops and re-creates the whole database, so every view, table, procedure, function and trigger you made here is removed, along with the changed data.
+
+## Further Reading
+
+- [Company database with keys](https://github.com/TomHuynhSG/ISYS2099-ISYS3434-database-applications/blob/main/dataset/company_innodb_withkey.sql)

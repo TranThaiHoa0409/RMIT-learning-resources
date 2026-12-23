@@ -86,7 +86,7 @@ Write the SQL statement to create the transactions table with four partitions th
 
 Insert several records and review the results.
 
-## Student Guide (If you need step by step guiding): click to expand
+## Student Guide
 
 Work through these steps after reading the tutorial questions above. Each step gives you the SQL to run and questions to answer from what you see on your own screen. No outputs are shown here: finding and explaining them is the exercise.
 
@@ -937,7 +937,6 @@ DROP TABLE IF EXISTS tx_pk_test, tx_hash_big, tx_key_big, transactions_key;
 
 Answer these in your notes before the tutor's debrief. Use your results table as evidence.
 
-- 
 - In one sentence each, what did each exercise teach you about choosing a partitioning method?
 - Which EXPLAIN values prove that pruning happened? Which value stayed the same even when pruning worked, and why?
 - A common summary is: "Partitioning does not make reading faster; it makes reading less." Explain it using your own Exercise 1 numbers.

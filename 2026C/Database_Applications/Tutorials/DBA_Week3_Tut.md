@@ -553,6 +553,8 @@ WHERE Bdate >= MAKEDATE(YEAR(CURDATE()) - 66, 1)
 
 ## Further Reading
 
+- [Company database with keys](https://github.com/TomHuynhSG/ISYS2099-ISYS3434-database-applications/blob/main/dataset/company_innodb_withkey.sql)
+- [Company database without keys](https://github.com/TomHuynhSG/ISYS2099-ISYS3434-database-applications/blob/main/dataset/company_innodb_nokey.sql)
 - [SELECT optimisation](https://dev.mysql.com/doc/refman/8.4/en/select-optimization.html)
 - [WHERE optimisation](https://dev.mysql.com/doc/refman/8.4/en/where-optimization.html)
 - [Range optimisation](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html)

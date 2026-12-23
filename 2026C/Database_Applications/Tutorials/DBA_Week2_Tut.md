@@ -288,7 +288,7 @@ This actually runs the query and reports the real rows and milliseconds of each 
 
 An example, from Exercise 1 before any index:
 
-```
+```text
 -> Aggregate: count(0)  (cost=11086 rows=1) (actual time=23.9..23.9 rows=1 loops=1)
     -> Filter: (products.category = 'Books')  (cost=10088 rows=9984) (actual time=0.0763..23.3 rows=12428 loops=1)
         -> Table scan on products  (cost=10088 rows=99836) (actual time=0.0725..16.6 rows=100000 loops=1)
@@ -847,7 +847,7 @@ LIMIT 10;
 
 InnoDB scores each search word in an article, then adds the scores. In simplified form:
 
-```
+```text
 score = sum over search words of ( TF × IDF² ),  where IDF = log10(total articles ÷ articles containing the word)
 ```
 
